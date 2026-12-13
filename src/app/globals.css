@@ -1,6 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, "Hind Siliguri", sans-serif; background: #f9fafb; color: #111; }
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#f6f7f9}
+button,input{font:inherit}
+.hero-panel{background:radial-gradient(circle at 80% 24%,rgba(233,30,77,.34),transparent 29%),radial-gradient(circle at 66% 100%,rgba(245,158,11,.18),transparent 32%),linear-gradient(120deg,#101827,#172033 65%,#281a2a)}
+.hero-tile{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.16);box-shadow:0 15px 35px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
