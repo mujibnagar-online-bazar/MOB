@@ -1,4 +1,4 @@
-import { products, shopInfo } from "@/data/products";
+import { products, shopInfo } from "../data/products";
 
 export default function Home() {
   const wa = shopInfo.whatsapp;
