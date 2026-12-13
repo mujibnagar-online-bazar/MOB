@@ -1,58 +1,30 @@
-import { products, shopInfo } from "../data/products";
-
-export default function Home() {
-  const wa = shopInfo.whatsapp;
-  const waText = encodeURIComponent("আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।");
-
-  return (
-    <main className="mx-auto max-w-3xl p-4 pb-20">
-      <header className="mb-6 text-center mt-4">
-        <h1 className="text-2xl font-bold text-green-700">{shopInfo.name}</h1>
-        <p className="text-sm text-gray-600 mt-1">{shopInfo.address} • {shopInfo.hours}</p>
-      </header>
-
-      <div className="mb-6 flex gap-3">
-        <a href={`tel:+${shopInfo.phone}`}
-           className="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-center font-semibold text-white shadow-md active:scale-95 transition">
-          📞 কল করুন
-        </a>
-        <a href={`https://wa.me/${wa}?text=${waText}`} target="_blank" rel="noopener noreferrer"
-           className="flex-1 rounded-lg bg-green-600 px-4 py-3 text-center font-semibold text-white shadow-md active:scale-95 transition">
-          💬 হোয়াটসঅ্যাপ
-        </a>
-      </div>
-
-      <h2 className="mb-3 text-lg font-bold text-gray-800 border-b pb-2">আমাদের পণ্যসমূহ</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {products.map((p) => (
-          <div key={p.id} className="rounded-xl border bg-white p-3 shadow-sm hover:shadow-md transition">
-            <div className="mb-3 aspect-square overflow-hidden rounded-lg bg-gray-100">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={p.name} className="h-full w-full object-cover" />
-            </div>
-            <h3 className="font-bold text-gray-800">{p.name}</h3>
-            <p className="text-sm text-gray-500">{p.unit}</p>
-            <p className="mt-1 font-bold text-green-700 text-lg">
-              ৳{p.price}
-              {p.oldPrice && (
-                <span className="ml-2 text-sm font-normal text-gray-400 line-through">
-                  ৳{p.oldPrice}
-                </span>
-              )}
-            </p>
-            <a href={`https://wa.me/${wa}?text=${encodeURIComponent(
-                `আসসালামু আলাইকুম, আমি "${p.name}" অর্ডার করতে চাই।`
-              )}`} target="_blank" rel="noopener noreferrer"
-               className="mt-3 block rounded-lg bg-green-600 py-2 text-center text-sm font-semibold text-white active:scale-95 transition">
-              অর্ডার করুন
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <footer className="mt-10 border-t pt-4 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} {shopInfo.name} • {shopInfo.phone}
-      </footer>
-    </main>
-  );
+"use client";
+import { useMemo,useState } from "react";
+import { products,shopInfo } from "../data/products";
+const categories=[{name:"সব পণ্য",icon:"▦"},{name:"চাল",icon:"🌾"},{name:"তেল",icon:"🫒"},{name:"খেজুর ও গুড়",icon:"🍯"},{name:"আতর",icon:"🌸"}];
+const valid=/^8801[3-9]\d{8}$/.test(shopInfo.whatsapp);
+const order=(name?:string)=>`https://wa.me/${shopInfo.whatsapp}?text=${encodeURIComponent(name?`আমি ${name} অর্ডার করতে চাই।`:"আসসালামু আলাইকুম, অর্ডার করতে চাই।")}`;
+export default function Home(){
+ const [query,setQuery]=useState(""); const [active,setActive]=useState("সব পণ্য");
+ const shown=useMemo(()=>products.filter(p=>(`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query.toLowerCase()))&&(active==="সব পণ্য"||p.category===active||(active==="খেজুর ও গুড়"&&/খেজুর|গুড়/.test(p.category)))),[query,active]);
+ return <main className="min-h-screen bg-[#f6f7f9] pb-24 text-slate-900">
+ <div className="bg-[#172033] py-2 text-center text-xs font-semibold text-white">মুজিবনগর, মেহেরপুর থেকে কেনাকাটা হোক আরও সহজ</div>
+ <header className="sticky top-0 z-40 border-b bg-white/95 shadow-sm backdrop-blur"><div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
+ <a href="#home" className="flex shrink-0 items-center gap-2"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e91e4d] text-2xl text-white">🛍</span><span className="hidden leading-tight sm:block"><b className="block font-black">মুজিবনগর</b><small className="font-bold text-[#e91e4d]">অনলাইন বাজার</small></span></a>
+ <div className="ml-auto hidden flex-1 items-center rounded-full bg-slate-100 px-4 py-3 md:flex"><span className="mr-2 text-xl text-slate-400">⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="আপনার পছন্দের পণ্য খুঁজুন..." className="w-full bg-transparent text-sm outline-none"/></div>
+ <a href="#categories" className="hidden px-3 py-2 text-sm font-bold md:block">ক্যাটাগরি</a>{valid?<a href={order()} target="_blank" rel="noreferrer" className="rounded-xl bg-[#e91e4d] px-4 py-3 text-xs font-extrabold text-white sm:text-sm">অর্ডার করুন</a>:<span className="rounded-xl bg-amber-50 px-3 py-3 text-xs font-bold text-amber-800">নম্বর আপডেট বাকি</span>}
+ </div><div className="px-4 pb-3 md:hidden"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="পণ্য খুঁজুন..." className="w-full rounded-2xl bg-slate-100 px-4 py-3 text-sm outline-none"/></div></header>
+ <div className="mx-auto max-w-7xl px-4 sm:px-6">
+ <section id="home" className="hero-panel mt-5 grid items-center gap-6 overflow-hidden rounded-[2rem] px-6 py-9 text-white shadow-xl sm:mt-7 sm:px-10 sm:py-12 lg:grid-cols-[1.1fr_.9fr] lg:px-14">
+ <div><span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold">আপনার এলাকার বিশ্বস্ত বাজার</span><h1 className="mt-6 text-3xl font-black leading-tight sm:text-5xl">কেনাকাটা এখন<br/><span className="text-[#ffbd4a]">আপনার হাতের মুঠোয়!</span></h1><p className="mt-4 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">প্রয়োজনীয় পণ্য বেছে নিন ঘরে বসেই। পণ্যের বিস্তারিত দেখুন এবং ফোনে বা হোয়াটসঅ্যাপে অর্ডার করুন।</p><p className="mt-4 font-extrabold">কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা।</p><a href="#products" className="mt-7 inline-block rounded-full bg-[#ed2452] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg">এখনই কেনাকাটা করুন　→</a></div>
+ <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-3">{[["🌾","নিত্যপণ্য"],["🍯","দেশি পণ্য"],["🌸","আতর ও সুগন্ধি"],["🛒","সহজ অর্ডার"]].map(([i,t])=><div key={t} className="hero-tile flex aspect-square flex-col items-center justify-center rounded-3xl"><span className="text-6xl sm:text-7xl">{i}</span><b className="mt-3 text-sm">{t}</b></div>)}</div></section>
+ <section className="mt-5 grid grid-cols-2 gap-3 rounded-3xl border bg-white p-4 shadow-sm sm:grid-cols-4">{[["▣","সহজ অর্ডার","ফোন বা WhatsApp"],["♧","স্থানীয় সেবা","মুজিবনগর ও আশপাশে"],["♡","যত্নসহকারে","পণ্য বাছাই"],["৳","সাশ্রয়ী কেনাকাটা","দাম দেখে অর্ডার"]].map(([i,t,s])=><div key={t} className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-50 text-xl text-[#e91e4d]">{i}</span><span><b className="block text-xs sm:text-sm">{t}</b><small className="text-[10px] text-slate-500">{s}</small></span></div>)}</section>
+ <section id="categories" className="mt-10"><div className="mb-5 flex items-end justify-between"><div><p className="text-xs font-extrabold tracking-widest text-[#e91e4d]">পছন্দের বিভাগ</p><h2 className="mt-1 text-2xl font-black sm:text-3xl">ক্যাটাগরি</h2></div><a href="#products" className="text-sm font-extrabold text-[#e91e4d]">সব পণ্য →</a></div><div className="grid grid-cols-3 gap-3 sm:grid-cols-5 sm:gap-4">{categories.map(c=><button key={c.name} onClick={()=>{setActive(c.name);document.getElementById("products")?.scrollIntoView({behavior:"smooth"});}} className={`rounded-2xl border-2 bg-white p-3 text-center transition hover:-translate-y-1 hover:shadow-lg sm:p-4 ${active===c.name?"border-[#e91e4d] shadow-lg":"border-slate-100"}`}><span className="mx-auto grid aspect-square max-w-[90px] place-items-center rounded-2xl bg-slate-50 text-4xl sm:text-5xl">{c.icon}</span><b className="mt-3 block text-xs sm:text-sm">{c.name}</b></button>)}</div></section>
+ <section id="products" className="mt-10 sm:mt-14"><div className="mb-5 flex items-end justify-between"><div><p className="text-xs font-extrabold tracking-widest text-[#e91e4d]">আপনার জন্য বাছাই</p><h2 className="mt-1 text-2xl font-black sm:text-3xl">সকল পণ্য</h2></div><span className="rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-500">{shown.length}টি পণ্য</span></div>
+ <div className="mb-5 flex gap-2 overflow-x-auto pb-1">{categories.map(c=><button key={c.name} onClick={()=>setActive(c.name)} className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold ${active===c.name?"bg-[#172033] text-white":"bg-white text-slate-600"}`}>{c.name}</button>)}</div>
+ {shown.length?<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">{shown.map(p=><article key={p.id} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><div className="relative aspect-square overflow-hidden bg-slate-100"><img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover" onError={e=>{e.currentTarget.style.display="none";}}/><span className="absolute left-2 top-2 rounded-lg bg-[#e91e4d] px-2 py-1 text-[10px] font-bold text-white">{p.category}</span></div><div className="p-3 sm:p-4"><h3 className="line-clamp-2 min-h-10 text-sm font-extrabold sm:text-base">{p.name}</h3><p className="mt-1 text-[11px] text-slate-500">{p.unit}</p><div className="mt-2 flex items-baseline gap-2"><b className="text-lg font-black">৳{p.price}</b>{p.oldPrice?<del className="text-xs text-slate-400">৳{p.oldPrice}</del>:null}</div><p className="mt-2 line-clamp-2 min-h-8 text-[10px] text-slate-500">{p.description}</p>{valid?<a href={order(p.name)} target="_blank" rel="noreferrer" className="mt-3 block rounded-xl bg-[#e91e4d] py-2.5 text-center text-xs font-extrabold text-white">অর্ডার করুন →</a>:<span className="mt-3 block rounded-xl bg-slate-100 py-2.5 text-center text-[10px] font-bold text-slate-500">অর্ডারের নম্বর আপডেট হচ্ছে</span>}</div></article>)}</div>:<div className="rounded-2xl border border-dashed bg-white px-5 py-12 text-center"><p className="font-bold">কোনো পণ্য পাওয়া যায়নি</p><button onClick={()=>{setQuery("");setActive("সব পণ্য");}} className="mt-3 text-sm font-bold text-[#e91e4d]">সব পণ্য দেখুন</button></div>}</section>
+ <section id="about" className="mt-10 grid gap-6 rounded-3xl bg-[#172033] px-6 py-8 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:px-10"><div><p className="text-xs font-extrabold tracking-widest text-[#ffbd4a]">আমাদের অঙ্গীকার</p><h2 className="mt-2 text-2xl font-black">কেনাকাটায় থাকুক আস্থা</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">মুজিবনগর অনলাইন বাজার—আপনার প্রয়োজনীয় পণ্য সহজে খুঁজে পাওয়া ও অর্ডার করার একটি স্থানীয় অনলাইন প্ল্যাটফর্ম।</p></div><div className="rounded-2xl border border-white/10 bg-white/5 p-5"><b>{shopInfo.address}</b><p className="mt-1 text-xs text-slate-400">{shopInfo.hours}</p>{valid?<a href={`tel:+${shopInfo.phone}`} className="mt-4 inline-block rounded-full bg-[#ffbd4a] px-5 py-2.5 text-sm font-extrabold text-slate-900">ফোন করুন</a>:<p className="mt-3 text-xs text-amber-300">ফোন ও WhatsApp নম্বর যোগ করলে অর্ডার চালু হবে।</p>}</div></section>
+ </div><footer className="mt-10 bg-[#0d1422] px-4 py-8 text-center text-xs text-slate-400"><b className="text-lg text-white">{shopInfo.name}</b><p className="mt-2">{shopInfo.address}</p><p className="mt-4">© {new Date().getFullYear()} {shopInfo.name} · সর্বস্বত্ব সংরক্ষিত</p></footer>
+ <nav className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md justify-around rounded-2xl border border-white/70 bg-white/95 px-2 py-2 shadow-xl backdrop-blur md:hidden">{[["⌂","হোম","#home"],["▦","ক্যাটাগরি","#categories"],["🛍","পণ্য","#products"],["☎","যোগাযোগ","#about"]].map(([i,t,h])=><a key={t} href={h} className="flex flex-1 flex-col items-center gap-1 rounded-xl py-1 text-slate-500 hover:bg-rose-50 hover:text-[#e91e4d]"><span className="text-2xl">{i}</span><span className="text-[10px] font-bold">{t}</span></a>)}</nav>
+ </main>;
 }
