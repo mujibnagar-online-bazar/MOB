@@ -1,12 +1,120 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#126b45"><meta name="description" content="মুজিবনগর অনলাইন বাজার — কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা।"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><title>মুজিবনগর অনলাইন বাজার</title></head><body>
-<div class="top">✦ মুজিবনগরের মানুষের আস্থার বাজার <span>সহজ অর্ডার • সারা বাংলাদেশে ডেলিভারি</span></div><header><a class="brand" href="#home"><b>ম</b><span><strong>মুজিবনগর</strong><small>অনলাইন বাজার</small></span></a><form id="searchForm"><input id="search" placeholder="আপনি কী খুঁজছেন?" aria-label="পণ্য খুঁজুন"><button>⌕</button></form><button class="cart" id="cartOpen">🛒 কার্ট <b id="count">০</b></button><button id="install" hidden>＋ ইনস্টল</button></header><nav><button id="menu">☰ বিভাগসমূহ</button><div id="navlinks"><a href="#home">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#products">জনপ্রিয় পণ্য</a><a href="#how">কেনাকাটার নিয়ম</a><a href="#contact">যোগাযোগ</a></div></nav>
-<main id="home"><section class="hero"><div><label>আপনার এলাকার অনলাইন বাজার</label><h1>প্রয়োজনের সবকিছু<br><em>এক ঠিকানায়</em></h1><p>খাঁটি দেশি পণ্য থেকে নিত্যপ্রয়োজনীয় বাজার—সহজে খুঁজুন, পছন্দ করুন, অর্ডার দিন।</p><a class="primary" href="#categories">কেনাকাটা শুরু করুন →</a><div class="trust">✓ বাছাই করা পণ্য　 ✓ সহজ অর্ডার　 ✓ স্থানীয় উদ্যোগ</div></div><div class="heroart"><div>🛍️</div><span>🌴 দেশি পণ্য</span><small>আপনার বাজার এখন অনলাইনে!</small></div></section>
-<section class="services"><div>🚚 <b>সহজ ডেলিভারি<small>এলাকাভিত্তিক সরবরাহ</small></b></div><div>🤝 <b>বিশ্বস্ত কেনাকাটা<small>ক্রেতার সন্তুষ্টি আগে</small></b></div><div>📞 <b>সরাসরি যোগাযোগ<small>অর্ডারে সহায়তা</small></b></div><div>📱 <b>অ্যাপের মতো ব্যবহার<small>মোবাইলে ইনস্টল করুন</small></b></div></section>
-<section class="section" id="categories"><label>আপনার পছন্দের বিভাগ</label><h2>ক্যাটাগরি অনুযায়ী কেনাকাটা</h2><p class="muted">যে বিভাগে প্রয়োজন, সেখান থেকেই শুরু করুন।</p><div class="cats" id="cats"></div></section>
-<section class="promo"><div><label>মুজিবনগরের ঐতিহ্য</label><h2>খাঁটি খেজুরের গুড়ের<br>স্বাদ থাকুক ঘরে ঘরে</h2><p>গুড়, রস ও পাটালী—মৌসুমি দেশি পণ্যের জন্য আলাদা আয়োজন।</p><button class="gold" data-cat="খেজুরের গুড়, রস ও পাটালী">দেশি পণ্য দেখুন →</button></div><div class="promoart">🌴　🍯</div></section>
-<section class="section" id="products"><label>বাছাই করা পণ্য</label><h2 id="productTitle">জনপ্রিয় পণ্য</h2><p class="muted">দাম ও প্রাপ্যতা বিক্রেতার নিশ্চিতকরণসাপেক্ষ।</p><div class="products" id="productsGrid"></div><p class="muted" id="empty" hidden>পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p></section>
-<section class="need"><div>💬</div><article><label>আপনার প্রয়োজন, আমাদের খোঁজ</label><h2>আপনার কি লাগবে?</h2><p>যে পণ্যটি খুঁজে পাচ্ছেন না, সেটির নাম আমাদের জানান।</p></article><button class="primary" id="needOpen">পণ্যের অনুরোধ পাঠান →</button></section>
-<section class="section" id="how"><label>সহজ তিন ধাপ</label><h2>কেনাকাটা করবেন যেভাবে</h2><div class="steps"><article><b>১</b><h3>পণ্য বাছাই করুন</h3><p>ক্যাটাগরি বা সার্চ থেকে পণ্য খুঁজুন।</p></article><article><b>২</b><h3>কার্টে যোগ করুন</h3><p>পণ্য ও পরিমাণ ঠিক করে কার্টে রাখুন।</p></article><article><b>৩</b><h3>অর্ডার নিশ্চিত করুন</h3><p>তথ্য দিয়ে WhatsApp-এ অর্ডার পাঠান।</p></article></div></section>
-<section class="contact" id="contact"><div><label>আমরা আছি আপনার পাশে</label><h2>কেনাকাটায় সহায়তা প্রয়োজন?</h2><p>পণ্য, অর্ডার বা ডেলিভারি সম্পর্কে জানতে যোগাযোগ করুন।</p></div><button class="gold" id="contactBtn">WhatsApp-এ কথা বলুন ↗</button></section></main><footer><b>মুজিবনগর অনলাইন বাজার</b><p>কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা।</p><small>© <span id="year"></span> সর্বস্বত্ব সংরক্ষিত।</small></footer>
-<div class="shade" id="shade"></div><aside id="drawer"><div class="drawerhead"><h2>আপনার কার্ট</h2><button id="closeCart">✕</button></div><div id="cartItems"></div><div class="total">মোট <b id="total">৳ ০</b></div><button class="primary wide" id="checkout">অর্ডার সম্পন্ন করুন →</button></aside>
-<div class="modal" id="modal"><div class="dialog"><button class="x" data-close>✕</button><label id="modalLabel">অর্ডার নিশ্চিত করুন</label><h2 id="modalTitle">ডেলিভারির তথ্য দিন</h2><form id="details"><input id="customer" required placeholder="আপনার নাম"><input id="phone" required placeholder="মোবাইল নম্বর"><textarea id="address" required placeholder="সম্পূর্ণ ঠিকানা"></textarea><button class="primary wide">WhatsApp-এ পাঠান →</button></form></div></div><div class="toast" id="toast"></div><script src="/app.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মুজিবনগর অনলাইন বাজার | কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা</title>
+  <meta name="description" content="মুজিবনগর অনলাইন বাজার - খেজুরের গুড়, মুদি, প্রসাধনী, ওষুধ, ইলেকট্রনিকস ও নিত্যপ্রয়োজনীয় পণ্য। WhatsApp অর্ডার ও হোম ডেলিভারি।" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>🚚 হোম ডেলিভারি সুবিধা | ক্যাশ অন ডেলিভারি</span>
+      <a href="https://wa.me/8801799392737" target="_blank" rel="noopener">📞 01799-392737</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="icon.svg" alt="MOB" width="42" height="42" />
+        <div>
+          <h1>মুজিবনগর অনলাইন বাজার</h1>
+          <p>কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা</p>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="পণ্য খুঁজুন... যেমন: খেজুরের গুড়, মুদি" />
+        <button id="searchBtn" aria-label="খুঁজুন">🔍</button>
+      </div>
+
+      <a href="https://wa.me/8801799392737" class="btn-wa-header" target="_blank" rel="noopener">WhatsApp অর্ডার</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">মুজিবনগর ও আশপাশের এলাকায় দ্রুত ডেলিভারি</span>
+          <h2>প্রতিদিনের প্রয়োজনীয় সবকিছু <span>এক জায়গায়</span></h2>
+          <p>খাঁটি খেজুরের গুড়, মুদি বাজার, প্রসাধনী, ওষুধ ও রমজান বাজারের সেরা পণ্য সাশ্রয়ী দামে।</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn-primary">পণ্য দেখুন</a>
+            <a href="https://wa.me/8801799392737?text=আসসালামু%20আলাইকুম,%20আমি%20অর্ডার%20করতে%20চাই।" target="_blank" rel="noopener" class="btn-outline">সরাসরি অর্ডার করুন</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>কেন আমাদের বাজার?</h3>
+          <ul>
+            <li>✅ ১০০% খাঁটি ও মানসম্মত পণ্য</li>
+            <li>✅ কষ্টের টাকার সঠিক মূল্য</li>
+            <li>✅ WhatsApp-এ সহজ অর্ডার</li>
+            <li>✅ দ্রুত হোম ডেলিভারি</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>প্রধান ক্যাটাগরি</h2>
+          <button id="showAllBtn" class="link-btn">সব দেখুন</button>
+        </div>
+        <div id="categoryList" class="category-grid"></div>
+      </div>
+    </section>
+
+    <section id="products" class="products-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>আমাদের পণ্যসমূহ</h2>
+          <div id="filterChips" class="filter-chips"></div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+        <p id="emptyState" class="empty-state hidden">কোনো পণ্য পাওয়া যায়নি।</p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-box">
+        <div>
+          <h2>আপনার কি লাগবে?</h2>
+          <p>তালিকায় না থাকা যেকোনো পণ্য দরকার হলে আমাদের জানান—আমরা ব্যবস্থা করে দেবো।</p>
+        </div>
+        <a href="https://wa.me/8801799392737?text=আমার%20প্রয়োজন:%20" target="_blank" rel="noopener" class="btn-primary">WhatsApp-এ জানান</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>মুজিবনগর অনলাইন বাজার</h3>
+        <p>কষ্টের টাকায় শ্রেষ্ঠ কেনাকাটা। বিশ্বস্ততার সাথে প্রতিদিনের বাজার সেবা।</p>
+      </div>
+      <div>
+        <h4>যোগাযোগ</h4>
+        <p>WhatsApp / কল: <a href="tel:01799392737">01799-392737</a></p>
+      </div>
+      <div>
+        <h4>সেবা</h4>
+        <p>হোম ডেলিভারি, ক্যাশ অন ডেলিভারি ও PWA ইনস্টল সুবিধা।</p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> মুজিবনগর অনলাইন বাজার (MOB)</div>
+  </footer>
+
+  <a href="https://wa.me/8801799392737" class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

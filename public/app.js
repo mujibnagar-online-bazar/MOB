@@ -1,6 +1,197 @@
-const WHATSAPP_NUMBER='8801799392737'; // দেশের কোডসহ নম্বর দিন: 8801XXXXXXXXX
-const C=[['খেজুরের গুড়, রস ও পাটালী','🍯','দেশি ও মৌসুমি পণ্য'],['মুদিখানা','🛒','প্রতিদিনের বাজার'],['কসমেটিকস','🧴','রূপচর্চার সামগ্রী'],['ঔষধ','💊','অনুমোদিত বিক্রেতা'],['ইলেকট্রনিক','🔌','গ্যাজেট ও এক্সেসরিজ'],['পোশাক ও গার্মেন্টস','👕','নারী, পুরুষ ও শিশু'],['ইসলামিক পণ্য','🕌','টুপি, জায়নামাজ ও বই'],['রমজানের বাজার','🌙','রমজানের প্রয়োজন'],['মাছ ও মাংস','🐟','তাজা বাজার'],['আপনার কি লাগবে?','💬','পণ্য খুঁজে দিতে বলুন']];
-const P=[['খাঁটি খেজুরের গুড়',0,350,'কেজি','🍯'],['খেজুরের পাটালী',0,400,'কেজি','🟤'],['খেজুরের তাজা রস',0,100,'লিটার','🥛'],['মিনিকেট চাল',1,75,'কেজি','🍚'],['সরিষার তেল',1,220,'লিটার','🫙'],['খাঁটি মধু',1,450,'কেজি','🍯'],['স্কিন কেয়ার সেট',2,550,'সেট','🧴'],['ডিজিটাল ঘড়ি',4,650,'টি','⌚'],['কটন পাঞ্জাবি',5,850,'টি','👕'],['জায়নামাজ',6,350,'টি','🕌'],['রমজান ইফতার প্যাক',7,650,'প্যাক','🌙'],['তাজা মাছ',8,280,'কেজি','🐟'],['গরুর মাংস',8,750,'কেজি','🥩']].map((p,i)=>({id:i+1,name:p[0],cat:C[p[1]][0],price:p[2],unit:p[3],emoji:p[4]}));
-let cart=JSON.parse(localStorage.getItem('mob-cart')||'[]'),filter=-1,query='',pendingInstall=null;const $=s=>document.querySelector(s),money=n=>'৳ '+Number(n).toLocaleString('bn-BD');function say(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}function renderCats(){$('#cats').innerHTML=C.map((c,i)=>'<button class="cat" data-cat-index="'+i+'"><i>'+c[1]+'</i><b>'+c[0]+'</b><small>'+c[2]+'</small></button>').join('')}function renderProducts(){let list=P.filter(p=>(filter<0||p.cat===C[filter][0])&&(p.name+' '+p.cat).toLowerCase().includes(query.toLowerCase()));$('#productsGrid').innerHTML=list.map(p=>'<article class="product"><div class="photo">'+p.emoji+'</div><div class="info"><small>'+p.cat+'</small><h3>'+p.name+'</h3><div class="row"><span class="price">'+money(p.price)+' / '+p.unit+'</span><button class="add" data-add="'+p.id+'">＋ কার্টে</button></div></div></article>').join('');$('#empty').hidden=list.length>0;$('#productTitle').textContent=filter<0?'জনপ্রিয় পণ্য':C[filter][0]}function renderCart(){let n=cart.reduce((a,x)=>a+x.qty,0),sum=cart.reduce((a,x)=>a+x.price*x.qty,0);$('#count').textContent=n.toLocaleString('bn-BD');$('#total').textContent=money(sum);$('#cartItems').innerHTML=cart.length?cart.map(x=>'<div class="cartitem"><span>'+x.emoji+' '+x.name+'<br><small>'+money(x.price)+' × '+x.qty+'</small></span><span><button data-qty="'+x.id+'" data-d="-1">−</button> '+x.qty+' <button data-qty="'+x.id+'" data-d="1">＋</button></span></div>').join(''):'<p class="muted">কার্ট এখনো খালি।</p>';localStorage.setItem('mob-cart',JSON.stringify(cart))}function drawer(open){$('#shade').classList.toggle('show',open);$('#drawer').classList.toggle('open',open)}function whatsapp(text){if(!WHATSAPP_NUMBER){if(navigator.clipboard)navigator.clipboard.writeText(text);say('অর্ডারের লেখা কপি হয়েছে। app.js-এ WhatsApp নম্বর সেট করুন।');return}window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(text),'_blank','noopener')}renderCats();renderProducts();renderCart();$('#year').textContent=new Date().getFullYear();
-document.addEventListener('click',e=>{let c=e.target.closest('[data-cat-index]');if(c){filter=+c.dataset.catIndex;query='';$('#search').value='';if(filter===9){$('#modal').classList.add('show');$('#modalLabel').textContent='আপনার প্রয়োজন জানান';$('#modalTitle').textContent='কোন পণ্যটি খুঁজছেন?';$('#address').placeholder='পণ্যের নাম / বিস্তারিত';}renderProducts();$('#products').scrollIntoView({behavior:'smooth'});return}let a=e.target.closest('[data-add]');if(a){let p=P.find(x=>x.id===+a.dataset.add),it=cart.find(x=>x.id===p.id);it?it.qty++:cart.push({...p,qty:1});renderCart();say('কার্টে যোগ হয়েছে');return}let q=e.target.closest('[data-qty]');if(q){let it=cart.find(x=>x.id===+q.dataset.qty);it.qty+=+q.dataset.d;if(it.qty<1)cart=cart.filter(x=>x.id!==it.id);renderCart();return}if(e.target.closest('[data-close]'))$('#modal').classList.remove('show');if(e.target.closest('[data-cat]')){filter=0;renderProducts()}});
-$('#searchForm').onsubmit=e=>{e.preventDefault();query=$('#search').value.trim();filter=-1;renderProducts();$('#products').scrollIntoView({behavior:'smooth'})};$('#cartOpen').onclick=()=>drawer(true);$('#closeCart').onclick=()=>drawer(false);$('#shade').onclick=()=>drawer(false);$('#menu').onclick=()=>$('#navlinks').classList.toggle('open');$('#navlinks').onclick=e=>{if(e.target.tagName==='A')$('#navlinks').classList.remove('open')};$('#needOpen').onclick=()=>{$('#modal').classList.add('show');$('#modalLabel').textContent='আপনার প্রয়োজন জানান';$('#modalTitle').textContent='কোন পণ্যটি খুঁজছেন?';$('#address').placeholder='পণ্যের নাম / বিস্তারিত'};$('#checkout').onclick=()=>{if(!cart.length){say('আগে পণ্য কার্টে যোগ করুন');return}drawer(false);$('#modal').classList.add('show');$('#modalLabel').textContent='অর্ডার নিশ্চিত করুন';$('#modalTitle').textContent='ডেলিভারির তথ্য দিন';$('#address').placeholder='সম্পূর্ণ ঠিকানা'};$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};$('#details').onsubmit=e=>{e.preventDefault();let text='মুজিবনগর অনলাইন বাজারের অর্ডার\nনাম: '+$('#customer').value+'\nমোবাইল: '+$('#phone').value+'\nঠিকানা: '+$('#address').value+'\n\n'+cart.map(x=>x.name+' × '+x.qty+' = '+money(x.price*x.qty)).join('\n')+'\nমোট (আনুমানিক): '+money(cart.reduce((a,x)=>a+x.price*x.qty,0));whatsapp(text);cart=[];renderCart();$('#modal').classList.remove('show')};$('#contactBtn').onclick=()=>whatsapp('আসসালামু আলাইকুম, মুজিবনগর অনলাইন বাজার সম্পর্কে জানতে চাই।');document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$('#modal').classList.remove('show'));window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(pendingInstall){pendingInstall.prompt();await pendingInstall.userChoice;pendingInstall=null;$('#install').hidden=true}};if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+const WHATSAPP_NUMBER = "8801799392737";
+
+const categories = [
+  { id: "gur", name: "খেজুরের গুড়, রস ও পাটালি", icon: "🍯" },
+  { id: "mudi", name: "মুদি বাজার", icon: "🛒" },
+  { id: "cosmetic", name: "প্রসাধনী", icon: "🧴" },
+  { id: "medicine", name: "ওষুধ", icon: "💊" },
+  { id: "electronics", name: "ইলেকট্রনিকস", icon: "🔌" },
+  { id: "clothing", name: "পোশাক", icon: "👕" },
+  { id: "islamic", name: "ইসলামিক পণ্য", icon: "🕌" },
+  { id: "ramadan", name: "রমজান বাজার", icon: "🌙" },
+  { id: "fish-meat", name: "মাছ ও মাংস", icon: "🐟" },
+];
+
+const products = [
+  // খেজুরের গুড়, রস ও পাটালি
+  { id: 1, name: "খাঁটি খেজুরের গুড়", category: "gur", price: 800, unit: "কেজি", icon: "🍯", desc: "সরিষা/খেজুর গাছের খাঁটি রসের তৈরি।" },
+  { id: 2, name: "খেজুরের পাটালি গুড়", category: "gur", price: 850, unit: "কেজি", icon: "🟤", desc: "ঘন ও সুস্বাদু ঐতিহ্যবাহী পাটালি।" },
+  { id: 3, name: "তাজা খেজুর রস", category: "gur", price: 200, unit: "লিটার", icon: "🥤", desc: "সকালে সংগ্রহের টাটকা রস।" },
+
+  // মুদি বাজার
+  { id: 4, name: "সরিষার তেল (ঘানি ভাঙা)", category: "mudi", price: 320, unit: "লিটার", icon: "🛢️", desc: "১০০% খাঁটি ঘানিভাঙা সরিষার তেল।" },
+  { id: 5, name: "মিনিকেট চাল", category: "mudi", price: 68, unit: "কেজি", icon: "🍚", desc: "পরিষ্কার ও সুগন্ধি মিনিকেট চাল।" },
+  { id: 6, name: "সয়াবিন তেল", category: "mudi", price: 165, unit: "লিটার", icon: "🧴", desc: "ব্র্যান্ডেড ফর্টিফাইড সয়াবিন তেল।" },
+  { id: 7, name: "চিনি", category: "mudi", price: 135, unit: "কেজি", icon: "🍬", desc: "পরিষ্কার সাদা চিনি।" },
+
+  // প্রসাধনী
+  { id: 8, name: "আয়urvedic সাবান", category: "cosmetic", price: 90, unit: "পিস", icon: "🧼", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
+  { id: 9, name: "নারিকেল তেল", category: "cosmetic", price: 180, unit: "বোতল", icon: "🥥", desc: "খাঁটি নারিকেল তেল।" },
+
+  // ওষুধ
+  { id: 10, name: "প্রাথমিক চিকিৎসা বক্স", category: "medicine", price: 450, unit: "সেট", icon: "🩹", desc: "ব্যান্ডেজ, স্যাভলন, তুলা ও প্রাথমিক ওষুধ।" },
+  { id: 11, name: "হ্যান্ড স্যানিটাইজার", category: "medicine", price: 85, unit: "বোতল", icon: "🧪", desc: "৭০% অ্যালকোহল যুক্ত স্যানিটাইজার।" },
+
+  // ইলেকট্রনিকস
+  { id: 12, name: "LED বাল্ব", category: "electronics", price: 180, unit: "পিস", icon: "💡", desc: "উজ্জ্বল ও বিদ্যুৎ সাশ্রয়ী LED বাল্ব।" },
+  { id: 13, name: "রিচার্জেবল টর্চ লাইট", category: "electronics", price: 550, unit: "পিস", icon: "🔦", desc: "দীর্ঘ ব্যাকআপের রিচার্জেবল টর্চ।" },
+
+  // পোশাক
+  { id: 14, name: "পুরুষদের পাঞ্জাবি", category: "clothing", price: 750, unit: "পিস", icon: "👘", desc: "আরামদায়ক সুতি কাপড়ের পাঞ্জাবি।" },
+  { id: 15, name: "থ্রি-পিস", category: "clothing", price: 1250, unit: "সেট", icon: "👗", desc: "নজরকাড়া ডিজাইনের থ্রি-পিস।" },
+
+  // ইসলামিক পণ্য
+  { id: 16, name: "সুন্দর আতর", category: "islamic", price: 250, unit: "বোতল", icon: "🌸", desc: "অ্যালকোহলমুক্ত দীর্ঘস্থায়ী আতর।" },
+  { id: 17, name: "জায়নামাজ", category: "islamic", price: 220, unit: "পিস", icon: "🕌", desc: "নরম ও মোটা কাপড়ের জায়নামাজ।" },
+
+  // রমজান বাজার
+  { id: 18, name: "রমজান খেজুর প্যাক", category: "ramadan", price: 320, unit: "প্যাক", icon: "🌴", desc: "ইফতারের জন্য উন্নত মানের খেজুর।" },
+  { id: 19, name: "ছোলা ও মুড়ি কম্বো", category: "ramadan", price: 190, unit: "কেজি", icon: "🥣", desc: "ইফতারের প্রয়োজনীয় ছোলা ও মুড়ি।" },
+
+  // মাছ ও মাংস
+  { id: 20, name: "দেশি মুরগি", category: "fish-meat", price: 550, unit: "পিস", icon: "🐔", desc: "প্রাকৃতিকভাবে বড়ানো দেশি মুরগি।" },
+  { id: 21, name: "রুই মাছ", category: "fish-meat", price: 380, unit: "কেজি", icon: "🐟", desc: "টাটকা নদীর রুই মাছ।" },
+];
+
+let activeCategory = "all";
+let searchQuery = "";
+
+const categoryList = document.getElementById("categoryList");
+const productGrid = document.getElementById("productGrid");
+const filterChips = document.getElementById("filterChips");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const showAllBtn = document.getElementById("showAllBtn");
+const emptyState = document.getElementById("emptyState");
+const toast = document.getElementById("toast");
+const yearEl = document.getElementById("year");
+
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+function showToast(msg) {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  setTimeout(() => toast.classList.add("hidden"), 2200);
+}
+
+function renderCategories() {
+  if (!categoryList) return;
+  categoryList.innerHTML = categories
+    .map(
+      (c) => `
+      <div class="category-card ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">
+        <div class="category-icon">${c.icon}</div>
+        <div class="category-name">${c.name}</div>
+      </div>`
+    )
+    .join("");
+
+  categoryList.querySelectorAll(".category-card").forEach((el) => {
+    el.addEventListener("click", () => {
+      activeCategory = el.dataset.cat;
+      renderCategories();
+      renderChips();
+      renderProducts();
+    });
+  });
+}
+
+function renderChips() {
+  if (!filterChips) return;
+  const allChip = `<button class="chip ${activeCategory === "all" ? "active" : ""}" data-cat="all">সব পণ্য</button>`;
+  const catChips = categories
+    .map(
+      (c) =>
+        `<button class="chip ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.name}</button>`
+    )
+    .join("");
+  filterChips.innerHTML = allChip + catChips;
+
+  filterChips.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeCategory = chip.dataset.cat;
+      renderCategories();
+      renderChips();
+      renderProducts();
+    });
+  });
+}
+
+function renderProducts() {
+  if (!productGrid) return;
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = products.filter((p) => {
+    const matchCat = activeCategory === "all" || p.category === activeCategory;
+    const matchQuery =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q);
+    return matchCat && matchQuery;
+  });
+
+  if (filtered.length === 0) {
+    productGrid.innerHTML = "";
+    if (emptyState) emptyState.classList.remove("hidden");
+    return;
+  }
+
+  if (emptyState) emptyState.classList.add("hidden");
+
+  productGrid.innerHTML = filtered
+    .map((p) => {
+      const waText = encodeURIComponent(
+        `আসসালামু আলাইকুম, আমি "${p.name}" (${p.unit}) অর্ডার করতে চাই। দাম: ৳${p.price}`
+      );
+      return `
+      <div class="product-card">
+        <div class="product-img">${p.icon}</div>
+        <div class="product-info">
+          <div class="product-title">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-bottom">
+            <div class="product-price">৳${p.price}/${p.unit}</div>
+            <a class="btn-order" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener">অর্ডার</a>
+          </div>
+        </div>
+      </div>`;
+    })
+    .join("");
+}
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderProducts();
+  });
+}
+
+if (searchBtn) {
+  searchBtn.addEventListener("click", () => {
+    searchQuery = searchInput ? searchInput.value : "";
+    renderProducts();
+    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+if (showAllBtn) {
+  showAllBtn.addEventListener("click", () => {
+    activeCategory = "all";
+    renderCategories();
+    renderChips();
+    renderProducts();
+    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+// Init
+renderCategories();
+renderChips();
+renderProducts();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
