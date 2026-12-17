@@ -106,3 +106,8 @@ body,button,input{font-family:'SolaimanLipi','Solaiman Lipi',sans-serif}
 .brand-copy strong{font-size:19px}
 .founder-credit{display:inline-block;margin-left:14px;color:#d8c18d}
 @media(max-width:680px){.brand-mark{width:49px;height:46px}.brand-copy strong{font-size:14px}.founder-credit{display:block;margin:5px 0 0}}
+
+/* Display the complete custom wordmark as the brand lockup */
+.brand-mark{width:205px;height:70px;flex:0 0 auto}
+.brand-copy{display:none}
+@media(max-width:680px){.brand-mark{width:158px;height:54px}}
