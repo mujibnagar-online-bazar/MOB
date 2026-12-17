@@ -24,7 +24,7 @@ const products = [
   { id: 7, name: "চিনি", category: "mudi", price: 135, unit: "কেজি", icon: "🍬", desc: "পরিষ্কার সাদা চিনি।" },
 
   // প্রসাধনী
-  { id: 8, name: "আয়urvedic সাবান", category: "cosmetic", price: 90, unit: "পিস", icon: "🧼", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
+  { id: 8, name: "আয়ুর্বেদিক সাবান", category: "cosmetic", price: 90, unit: "পিস", icon: "🧼", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
   { id: 9, name: "নারিকেল তেল", category: "cosmetic", price: 180, unit: "বোতল", icon: "🥥", desc: "খাঁটি নারিকেল তেল।" },
 
   // ইলেকট্রনিকস
@@ -76,7 +76,7 @@ function renderCategories() {
     .map(
       (c) => `
       <div class="category-card ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">
-        <div class="category-icon">${c.icon}</div>
+        <div class="category-photo"><img src="${categoryImages[c.id] || ""}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'"></div>
         <div class="category-name">${c.name}</div>
       </div>`
     )
