@@ -1,51 +1,51 @@
 const WHATSAPP_NUMBER = "8801799392737";
 
 const categories = [
-  { id: "gur", name: "খেজুরের গুড়, রস ও পাটালি", icon: "🍯" },
-  { id: "mudi", name: "মুদি বাজার", icon: "🛒" },
-  { id: "cosmetic", name: "প্রসাধনী", icon: "🧴" },
-  { id: "electronics", name: "ইলেকট্রনিকস", icon: "🔌" },
-  { id: "clothing", name: "পোশাক", icon: "👕" },
-  { id: "islamic", name: "ইসলামিক পণ্য", icon: "🕌" },
-  { id: "ramadan", name: "রমজান বাজার", icon: "🌙" },
-  { id: "fish-meat", name: "মাছ ও মাংস", icon: "🐟" },
+  { id: "gur", name: "খেজুরের গুড়, রস ও পাটালি" },
+  { id: "mudi", name: "মুদি বাজার" },
+  { id: "cosmetic", name: "প্রসাধনী" },
+  { id: "electronics", name: "ইলেকট্রনিকস" },
+  { id: "clothing", name: "পোশাক" },
+  { id: "islamic", name: "ইসলামিক পণ্য" },
+  { id: "ramadan", name: "রমজান বাজার" },
+  { id: "fish-meat", name: "মাছ ও মাংস" },
 ];
 
 const products = [
   // খেজুরের গুড়, রস ও পাটালি
-  { id: 1, name: "খাঁটি খেজুরের গুড়", category: "gur", price: 800, unit: "কেজি", icon: "🍯", desc: "সরিষা/খেজুর গাছের খাঁটি রসের তৈরি।" },
-  { id: 2, name: "খেজুরের পাটালি গুড়", category: "gur", price: 850, unit: "কেজি", icon: "🟤", desc: "ঘন ও সুস্বাদু ঐতিহ্যবাহী পাটালি।" },
-  { id: 3, name: "তাজা খেজুর রস", category: "gur", price: 200, unit: "লিটার", icon: "🥤", desc: "সকালে সংগ্রহের টাটকা রস।" },
+  { id: 1, name: "খাঁটি খেজুরের গুড়", category: "gur", price: 800, unit: "কেজি", desc: "সরিষা/খেজুর গাছের খাঁটি রসের তৈরি।" },
+  { id: 2, name: "খেজুরের পাটালি গুড়", category: "gur", price: 850, unit: "কেজি", desc: "ঘন ও সুস্বাদু ঐতিহ্যবাহী পাটালি।" },
+  { id: 3, name: "তাজা খেজুর রস", category: "gur", price: 200, unit: "লিটার", desc: "সকালে সংগ্রহের টাটকা রস।" },
 
   // মুদি বাজার
-  { id: 4, name: "সরিষার তেল (ঘানি ভাঙা)", category: "mudi", price: 320, unit: "লিটার", icon: "🛢️", desc: "১০০% খাঁটি ঘানিভাঙা সরিষার তেল।" },
-  { id: 5, name: "মিনিকেট চাল", category: "mudi", price: 68, unit: "কেজি", icon: "🍚", desc: "পরিষ্কার ও সুগন্ধি মিনিকেট চাল।" },
-  { id: 6, name: "সয়াবিন তেল", category: "mudi", price: 165, unit: "লিটার", icon: "🧴", desc: "ব্র্যান্ডেড ফর্টিফাইড সয়াবিন তেল।" },
-  { id: 7, name: "চিনি", category: "mudi", price: 135, unit: "কেজি", icon: "🍬", desc: "পরিষ্কার সাদা চিনি।" },
+  { id: 4, name: "সরিষার তেল (ঘানি ভাঙা)", category: "mudi", price: 320, unit: "লিটার", desc: "১০০% খাঁটি ঘানিভাঙা সরিষার তেল।" },
+  { id: 5, name: "মিনিকেট চাল", category: "mudi", price: 68, unit: "কেজি", desc: "পরিষ্কার ও সুগন্ধি মিনিকেট চাল।" },
+  { id: 6, name: "সয়াবিন তেল", category: "mudi", price: 165, unit: "লিটার", desc: "ব্র্যান্ডেড ফর্টিফাইড সয়াবিন তেল।" },
+  { id: 7, name: "চিনি", category: "mudi", price: 135, unit: "কেজি", desc: "পরিষ্কার সাদা চিনি।" },
 
   // প্রসাধনী
-  { id: 8, name: "আয়ুর্বেদিক সাবান", category: "cosmetic", price: 90, unit: "পিস", icon: "🧼", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
-  { id: 9, name: "নারিকেল তেল", category: "cosmetic", price: 180, unit: "বোতল", icon: "🥥", desc: "খাঁটি নারিকেল তেল।" },
+  { id: 8, name: "আয়ুর্বেদিক সাবান", category: "cosmetic", price: 90, unit: "পিস", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
+  { id: 9, name: "নারিকেল তেল", category: "cosmetic", price: 180, unit: "বোতল", desc: "খাঁটি নারিকেল তেল।" },
 
   // ইলেকট্রনিকস
-  { id: 12, name: "LED বাল্ব", category: "electronics", price: 180, unit: "পিস", icon: "💡", desc: "উজ্জ্বল ও বিদ্যুৎ সাশ্রয়ী LED বাল্ব।" },
-  { id: 13, name: "রিচার্জেবল টর্চ লাইট", category: "electronics", price: 550, unit: "পিস", icon: "🔦", desc: "দীর্ঘ ব্যাকআপের রিচার্জেবল টর্চ।" },
+  { id: 12, name: "LED বাল্ব", category: "electronics", price: 180, unit: "পিস", desc: "উজ্জ্বল ও বিদ্যুৎ সাশ্রয়ী LED বাল্ব।" },
+  { id: 13, name: "রিচার্জেবল টর্চ লাইট", category: "electronics", price: 550, unit: "পিস", desc: "দীর্ঘ ব্যাকআপের রিচার্জেবল টর্চ।" },
 
   // পোশাক
-  { id: 14, name: "পুরুষদের পাঞ্জাবি", category: "clothing", price: 750, unit: "পিস", icon: "👘", desc: "আরামদায়ক সুতি কাপড়ের পাঞ্জাবি।" },
-  { id: 15, name: "থ্রি-পিস", category: "clothing", price: 1250, unit: "সেট", icon: "👗", desc: "নজরকাড়া ডিজাইনের থ্রি-পিস।" },
+  { id: 14, name: "পুরুষদের পাঞ্জাবি", category: "clothing", price: 750, unit: "পিস", desc: "আরামদায়ক সুতি কাপড়ের পাঞ্জাবি।" },
+  { id: 15, name: "থ্রি-পিস", category: "clothing", price: 1250, unit: "সেট", desc: "নজরকাড়া ডিজাইনের থ্রি-পিস।" },
 
   // ইসলামিক পণ্য
-  { id: 16, name: "সুন্দর আতর", category: "islamic", price: 250, unit: "বোতল", icon: "🌸", desc: "অ্যালকোহলমুক্ত দীর্ঘস্থায়ী আতর।" },
-  { id: 17, name: "জায়নামাজ", category: "islamic", price: 220, unit: "পিস", icon: "🕌", desc: "নরম ও মোটা কাপড়ের জায়নামাজ।" },
+  { id: 16, name: "সুন্দর আতর", category: "islamic", price: 250, unit: "বোতল", desc: "অ্যালকোহলমুক্ত দীর্ঘস্থায়ী আতর।" },
+  { id: 17, name: "জায়নামাজ", category: "islamic", price: 220, unit: "পিস", desc: "নরম ও মোটা কাপড়ের জায়নামাজ।" },
 
   // রমজান বাজার
-  { id: 18, name: "রমজান খেজুর প্যাক", category: "ramadan", price: 320, unit: "প্যাক", icon: "🌴", desc: "ইফতারের জন্য উন্নত মানের খেজুর।" },
-  { id: 19, name: "ছোলা ও মুড়ি কম্বো", category: "ramadan", price: 190, unit: "কেজি", icon: "🥣", desc: "ইফতারের প্রয়োজনীয় ছোলা ও মুড়ি।" },
+  { id: 18, name: "রমজান খেজুর প্যাক", category: "ramadan", price: 320, unit: "প্যাক", desc: "ইফতারের জন্য উন্নত মানের খেজুর।" },
+  { id: 19, name: "ছোলা ও মুড়ি কম্বো", category: "ramadan", price: 190, unit: "কেজি", desc: "ইফতারের প্রয়োজনীয় ছোলা ও মুড়ি।" },
 
   // মাছ ও মাংস
-  { id: 20, name: "দেশি মুরগি", category: "fish-meat", price: 550, unit: "পিস", icon: "🐔", desc: "প্রাকৃতিকভাবে বড়ানো দেশি মুরগি।" },
-  { id: 21, name: "রুই মাছ", category: "fish-meat", price: 380, unit: "কেজি", icon: "🐟", desc: "টাটকা নদীর রুই মাছ।" },
+  { id: 20, name: "দেশি মুরগি", category: "fish-meat", price: 550, unit: "পিস", desc: "প্রাকৃতিকভাবে বড়ানো দেশি মুরগি।" },
+  { id: 21, name: "রুই মাছ", category: "fish-meat", price: 380, unit: "কেজি", desc: "টাটকা নদীর রুই মাছ।" },
 ];
 
 let activeCategory = "all";
@@ -152,7 +152,7 @@ function renderProducts() {
       );
       return `
       <div class="product-card">
-        <div class="product-img"><span>${p.icon}</span>${categoryImages[p.category] ? `<img src="${categoryImages[p.category]}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ""}</div>
+        <div class="product-img">${categoryImages[p.category] ? `<img src="${categoryImages[p.category]}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ""}</div>
         <div class="product-info">
           <div class="product-title">${p.name}</div>
           <div class="product-desc">${p.desc}</div>
