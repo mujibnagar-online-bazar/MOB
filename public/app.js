@@ -118,6 +118,17 @@ function renderChips() {
   });
 }
 
+const categoryImages = {
+  gur: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=640&q=80",
+  mudi: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=640&q=80",
+  cosmetic: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=640&q=80",
+  electronics: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=640&q=80",
+  clothing: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=640&q=80",
+  islamic: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=640&q=80",
+  ramadan: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80",
+  "fish-meat": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=640&q=80"
+};
+
 function renderProducts() {
   if (!productGrid) return;
   const q = searchQuery.trim().toLowerCase();
@@ -146,7 +157,7 @@ function renderProducts() {
       );
       return `
       <div class="product-card">
-        <div class="product-img">${p.icon}</div>
+        <div class="product-img"><span>${p.icon}</span>${categoryImages[p.category] ? `<img src="${categoryImages[p.category]}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ""}</div>
         <div class="product-info">
           <div class="product-title">${p.name}</div>
           <div class="product-desc">${p.desc}</div>
