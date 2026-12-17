@@ -4,7 +4,6 @@ const categories = [
   { id: "gur", name: "খেজুরের গুড়, রস ও পাটালি", icon: "🍯" },
   { id: "mudi", name: "মুদি বাজার", icon: "🛒" },
   { id: "cosmetic", name: "প্রসাধনী", icon: "🧴" },
-  { id: "medicine", name: "ওষুধ", icon: "💊" },
   { id: "electronics", name: "ইলেকট্রনিকস", icon: "🔌" },
   { id: "clothing", name: "পোশাক", icon: "👕" },
   { id: "islamic", name: "ইসলামিক পণ্য", icon: "🕌" },
@@ -27,10 +26,6 @@ const products = [
   // প্রসাধনী
   { id: 8, name: "আয়urvedic সাবান", category: "cosmetic", price: 90, unit: "পিস", icon: "🧼", desc: "ত্বকের জন্য উপকারী আয়ুর্বেদিক সাবান।" },
   { id: 9, name: "নারিকেল তেল", category: "cosmetic", price: 180, unit: "বোতল", icon: "🥥", desc: "খাঁটি নারিকেল তেল।" },
-
-  // ওষুধ
-  { id: 10, name: "প্রাথমিক চিকিৎসা বক্স", category: "medicine", price: 450, unit: "সেট", icon: "🩹", desc: "ব্যান্ডেজ, স্যাভলন, তুলা ও প্রাথমিক ওষুধ।" },
-  { id: 11, name: "হ্যান্ড স্যানিটাইজার", category: "medicine", price: 85, unit: "বোতল", icon: "🧪", desc: "৭০% অ্যালকোহল যুক্ত স্যানিটাইজার।" },
 
   // ইলেকট্রনিকস
   { id: 12, name: "LED বাল্ব", category: "electronics", price: 180, unit: "পিস", icon: "💡", desc: "উজ্জ্বল ও বিদ্যুৎ সাশ্রয়ী LED বাল্ব।" },
