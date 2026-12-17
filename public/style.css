@@ -70,3 +70,30 @@
 .brand-section p{font-size:13px;color:#859087;margin-top:5px}
 @media(max-width:900px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.offer-grid{grid-template-columns:1fr 1fr}.offer-card:last-child{grid-column:span 2}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.category-card{min-height:124px}.category-photo{height:82px}.offer-grid{grid-template-columns:1fr;gap:12px}.offer-card{min-height:165px}.offer-card:last-child{grid-column:auto}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-img{height:145px}.product-info{padding:11px}.product-title{font-size:13px}.product-desc{font-size:11px}.product-price{font-size:13px}.btn-order{padding:6px 9px;font-size:11px}.service-grid{gap:10px}.service-card{padding:17px 11px}.cta-inner{grid-template-columns:1fr;gap:20px}.cta-inner h2{font-size:27px}.cta-art{height:185px}.brand-section{padding:35px 0}.section{padding:48px 0}.offers-section{padding-top:0;padding-bottom:42px}.section-heading h2{font-size:24px}}
+
+
+/* Refined, minimal storefront presentation */
+.announcement-inner{justify-content:center}
+.announcement-inner a{display:none}
+.hero-layout{min-height:390px}
+.hero-copy>p{max-width:470px}
+.trust-strip,.service-section,.cta-section,.brand-section{display:none}
+.request-section{padding:8px 0 58px}
+.request-box{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px 30px;background:#fff;border:1px solid #e8ede9;border-radius:10px;box-shadow:0 8px 26px rgba(27,54,43,.045)}
+.request-box>div{min-width:0}
+.request-box>div>span{font-size:11px;color:#a4772f;font-weight:700}
+.request-box h2{font-size:21px;color:#263c31;margin:3px 0}
+.request-box p{font-size:12px;color:#849087}
+.request-box>a{flex-shrink:0;display:inline-flex;align-items:center;gap:10px;padding:11px 17px;background:var(--green);color:#fff;border-radius:6px;font-size:13px;font-weight:700}
+.footer-main{grid-template-columns:1.6fr 1fr 1fr}
+.footer-phone{margin-top:8px!important}
+.floating-wa{font-size:20px}
+@media(max-width:680px){
+ .announcement-inner{justify-content:center}
+ .request-section{padding:0 0 40px}
+ .request-box{align-items:flex-start;flex-direction:column;padding:19px}
+ .request-box h2{font-size:18px}
+ .request-box>a{margin:0}
+ .footer-main{grid-template-columns:1fr 1fr}
+ .footer-brand{grid-column:1/3}
+}
